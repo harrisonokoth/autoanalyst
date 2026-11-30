@@ -1,263 +1,579 @@
 # AutoAnalyst
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-0.1.0%20MVP-orange)](CHANGELOG.md)
+### From raw data to meaningful insights.
 
-An extensible, local-first Python framework that automates the routine parts of
-tabular data analysis: profiling, quality assessment, cleaning, exploratory
-statistics, and reporting.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Cross--platform-lightgrey)]()
+[![Architecture](https://img.shields.io/badge/Architecture-Modular-blue)]()
+[![Data Processing](https://img.shields.io/badge/Processing-Local--First-success)]()
 
-AutoAnalyst turns a CSV, DataFrame, Excel workbook, or Parquet file into a
-structured, reproducible analysis with an HTML report, JSON export, and charts —
-without sending data anywhere, without an API key, and without a network
-connection.
+**AutoAnalyst** is an extensible, local-first Python framework for automated data profiling, data quality assessment, data cleaning, exploratory data analysis, statistical exploration, visualization, and analytical reporting.
 
-> **Status: v0.1.0 (MVP).** Core pipeline is implemented, tested, and working
-> end-to-end. Advanced modules (survey weighting, machine learning, AI-assisted
-> interpretation, PDF/Excel report export) are documented extension points, not
-> shipped features. See [Scope and limitations](#scope-and-limitations) before
-> adopting.
+It transforms raw tabular datasets into structured analytical results and professional reports, helping data scientists, researchers, analysts, and organizations understand their data more efficiently.
+
+AutoAnalyst is designed around reproducibility, statistical transparency, data privacy, and extensibility.
+
+> **Current release: 0.1.0 — MVP**
+>
+> This release provides the foundational analytical pipeline. Advanced capabilities such as automated machine learning, AI-powered interpretation, complex survey analysis, and forecasting are planned extensions, not current features.
 
 ---
 
-## Table of contents
+## Table of Contents
 
+- [Overview](#overview)
 - [Why AutoAnalyst](#why-autoanalyst)
+- [Core Capabilities](#core-capabilities)
+- [Architecture](#architecture)
 - [Installation](#installation)
-- [Quickstart](#quickstart)
-- [What it produces](#what-it-produces)
-- [Supported inputs](#supported-inputs)
-- [Python API](#python-api)
-- [Command-line interface](#command-line-interface)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+- [Supported Data Formats](#supported-data-formats)
+- [Analytical Outputs](#analytical-outputs)
+- [Command-Line Interface](#command-line-interface)
 - [Configuration](#configuration)
-- [Scope and limitations](#scope-and-limitations)
-- [Statistical safeguards](#statistical-safeguards)
-- [Privacy and security](#privacy-and-security)
-- [Development](#development)
+- [Data Quality and Statistical Methodology](#data-quality-and-statistical-methodology)
+- [Privacy and Security](#privacy-and-security)
+- [Limitations](#limitations)
+- [Development Setup](#development-setup)
+- [Testing](#testing)
 - [Roadmap](#roadmap)
+- [Contributing](#contributing)
 - [Citation](#citation)
 - [License](#license)
 
 ---
 
-## Why AutoAnalyst
+## Overview
 
-Most "automated EDA" tools stop at `df.describe()`. AutoAnalyst is designed for
-analysts who need a **defensible, reproducible artifact** — not a notebook they
-have to reconstruct.
+Data analysis often involves repetitive tasks:
 
-It is built around five principles:
+- Inspecting datasets.
+- Identifying variable types.
+- Measuring missingness.
+- Detecting duplicate records.
+- Assessing data quality.
+- Calculating descriptive statistics.
+- Exploring correlations.
+- Identifying potential outliers.
+- Generating visualizations.
+- Preparing analytical reports.
 
-1. **Local-first.** No data leaves the machine. No external AI call is required
-   for any core function.
-2. **Non-destructive.** Cleaning returns a copy. The original DataFrame is never
-   mutated (verified by test).
-3. **Honest about uncertainty.** Correlations are reported with sample sizes.
-   Outliers are flagged, not removed. Quality scores disclose their weighting.
-4. **Structured results, not loose dictionaries.** Every analysis step returns a
-   typed dataclass, not an ad-hoc dict.
-5. **Explicit over automatic.** Machine learning and AI interpretation are not
-   triggered by default. Statistical testing is opt-in.
+AutoAnalyst brings these routine activities into one reusable Python framework.
 
-If you need something that turns a file into a chart grid with no caveats,
-AutoAnalyst is not the right tool. If you need something that produces a report
-you can hand to a reviewer with its assumptions intact, keep reading.
+Instead of repeatedly writing the same analytical code for every dataset, users can run a consistent workflow and obtain structured results.
+
+### Analytical workflow
+
+```text
+          RAW DATA
+              |
+              v
+       DATA INGESTION
+              |
+              v
+       DATA PROFILING
+              |
+              v
+      DATA QUALITY CHECKS
+              |
+              v
+      DATA PREPROCESSING
+              |
+              v
+   EXPLORATORY DATA ANALYSIS
+              |
+              v
+    STATISTICAL EXPLORATION
+              |
+              v
+       VISUALIZATION
+              |
+              v
+      AUTOMATED INSIGHTS
+              |
+              v
+       REPORT GENERATION
+              |
+              v
+      ANALYTICAL OUTPUTS
+```
+
+---
+
+## Why AutoAnalyst?
+
+AutoAnalyst aims to make routine data analysis more consistent, reproducible, and accessible.
+
+### 1. Local-first processing
+
+Core analysis runs locally on the user's machine.
+
+No external AI API, cloud account, or internet connection is required for the core analytical workflow.
+
+### 2. Reproducible analysis
+
+Analytical operations are designed to produce structured results that can be inspected, exported, and reproduced.
+
+### 3. Non-destructive cleaning
+
+Cleaning operations should preserve the original input data and record transformations rather than silently modifying source records.
+
+### 4. Statistical transparency
+
+Results should include relevant sample sizes, analytical methods, and methodological limitations.
+
+### 5. Modular architecture
+
+Individual analytical components can be extended without redesigning the entire package.
+
+### 6. Practical reporting
+
+Analysis results can be exported into reusable formats suitable for further examination and communication.
+
+---
+
+## Core Capabilities
+
+The following capabilities describe the current foundational implementation.
+
+| Module | Capability | Status |
+|---|---|---|
+| Data ingestion | Multiple tabular formats | Implemented |
+| Profiling | Dataset and column profiling | Implemented |
+| Data quality | Missingness and duplicate checks | Implemented |
+| Data quality | Heuristic quality scoring | Implemented |
+| Cleaning | Non-destructive preprocessing | Implemented |
+| Statistics | Descriptive statistics | Implemented |
+| Statistics | Correlation analysis | Implemented |
+| Outlier detection | IQR and Z-score | Implemented |
+| Insights | Rule-based analytical observations | Implemented |
+| Visualization | Basic automated charts | Implemented |
+| Reporting | HTML reports | Implemented |
+| Reporting | JSON and Markdown exports | Implemented |
+| CLI | Analysis and profiling commands | Implemented |
+| Machine learning | Automated predictive pipelines | Planned |
+| AI interpretation | External and local model adapters | Planned |
+| Survey analytics | Complex survey design support | Planned |
+| Time series | Forecasting and advanced analysis | Planned |
+| PDF and Excel reporting | Dedicated export engines | Planned |
+
+Feature availability is determined by the installed release and optional dependencies.
+
+---
+
+## Architecture
+
+AutoAnalyst uses a modular `src`-based Python package architecture.
+
+```text
+autoanalyst/
+│
+├── pyproject.toml
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+│
+├── src/
+│   └── autoanalyst/
+│       ├── __init__.py
+│       ├── version.py
+│       ├── exceptions.py
+│       ├── config.py
+│       ├── result.py
+│       ├── analyst.py
+│       ├── core.py
+│       │
+│       ├── io/
+│       ├── profiling/
+│       ├── quality/
+│       ├── cleaning/
+│       ├── statistics/
+│       ├── visualization/
+│       ├── insights/
+│       ├── reporting/
+│       ├── cli/
+│       └── utils/
+│
+├── tests/
+│   ├── conftest.py
+│   └── unit/
+│
+└── examples/
+    └── basic_analysis.py
+```
+
+### Module responsibilities
+
+| Module | Responsibility |
+|---|---|
+| `io` | Data loading and format handling |
+| `profiling` | Dataset and variable profiling |
+| `quality` | Data quality assessment and outlier screening |
+| `cleaning` | Data cleaning and preprocessing |
+| `statistics` | Statistical calculations and analytical methods |
+| `visualization` | Charts and graphical representations |
+| `insights` | Rule-based analytical observations |
+| `reporting` | HTML, JSON, and Markdown reports |
+| `cli` | Command-line functionality |
+| `utils` | Shared internal utilities |
+
+The architecture is intended to support future expansion without compromising the simplicity of the public API.
 
 ---
 
 ## Installation
 
-Requires **Python 3.10+**.
+### Requirements
 
-### From source (current)
+- Python 3.10 or newer.
+- pip.
+- A supported operating system: Windows, Linux, or macOS.
+
+### 1. Clone the repository
 
 ```bash
-git clone <https://github.com/harrisonokoth/autoanalyst > autoanalyst
+git clone https://github.com/harrisonokoth/autoanalyst.git
+
 cd autoanalyst
+```
+
+### 2. Create a virtual environment
+
+```bash
 python -m venv .venv
+```
 
-# Linux / macOS
-source .venv/bin/activate
+### 3. Activate the environment
 
-# Windows (Git Bash / PowerShell)
+**Windows — Git Bash:**
+
+```bash
 source .venv/Scripts/activate
+```
 
+**Windows — PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Upgrade pip
+
+```bash
 python -m pip install --upgrade pip
-pip install -e ".[all,dev]"
+```
 
-Extras
-AutoAnalyst keeps heavy dependencies optional. Install only what you need:
+### 5. Install AutoAnalyst
 
-Extra	Provides	Typical use
-(core)	pandas, numpy	Loading, profiling, cleaning, basic stats
-statistics	scipy, statsmodels	Correlations (Spearman/Kendall), t-tests, regression
-visualization	matplotlib, seaborn	Chart generation
-excel	openpyxl	.xlsx input
-parquet	pyarrow	.parquet / .feather input
-dev	pytest, ruff, mypy, build	Running tests, linting, building distributions
-all	Everything above	Most users
-Minimal install (no charts, no inferential statistics):
+Minimal installation:
 
-bash
+```bash
 pip install -e .
-Full install:
+```
 
-bash
+Full development installation:
+
+```bash
 pip install -e ".[all,dev]"
-Verifying the install
-bash
+```
+
+The optional dependency groups depend on the extras declared in `pyproject.toml`.
+
+### 6. Verify installation
+
+```bash
 python -c "import autoanalyst; print(autoanalyst.__version__)"
-# 0.1.0
+```
 
-pytest -q
-# 9 passed
-Quickstart
-From a CSV file
-python
+---
+
+## Quick Start
+
+### Analyze a CSV dataset
+
+```python
 from autoanalyst import Analyst
 
-result = Analyst("data.csv").run()
+# Initialize the analyst
+analyst = Analyst("dataset.csv")
 
+# Execute analysis
+result = analyst.run()
+
+# Display summary
 print(result.summary())
-result.export("report.html")
-result.export_json("results.json")
-From a DataFrame
-python
+
+# Export reports
+result.export("analysis_report.html")
+
+result.export_json("analysis_results.json")
+```
+
+### Analyze a pandas DataFrame
+
+```python
 import pandas as pd
+
 from autoanalyst import Analyst
 
-df = pd.read_excel("survey.xlsx", sheet_name="responses")
-result = Analyst(df).run()
+# Load data
+df = pd.read_csv("dataset.csv")
 
-# Your original df is unchanged.
-assert len(df) == result.overview.n_rows or df.isna().any().any()
-With explicit configuration
-python
+# Initialize analysis
+analyst = Analyst(df)
+
+# Run analysis
+result = analyst.run()
+
+# Inspect results
+print(result.summary())
+```
+
+### Analyze and clean data
+
+```python
 from autoanalyst import Analyst
 
-result = Analyst(
-    "data.csv",
-    config={
-        "clean": True,
-        "missing_strategy": "median",
-        "correlation_method": "spearman",
-        "output_dir": "reports/run_2026_01",
-        "run_visualizations": True,
-        "run_insights": True,
-    },
-).run()
+result = Analyst("dataset.csv").run(
+    clean=True,
+    missing_strategy="median"
+)
 
 print(result.summary())
-result.export("reports/run_2026_01/report.html")
-Inspecting structured results
-python
-# Everything below is a typed dataclass, not a dict.
-result.overview           # DatasetOverview: n_rows, n_cols, duplicates, candidate keys
-result.profiles           # list[ColumnProfile]: role, missing %, stats per column
-result.quality            # QualityReport: score + component breakdown + warnings
-result.correlations       # list[CorrelationEntry]: coefficient, n, method
-result.outliers           # list[OutlierReport]: IQR and z-score flags
-result.insights           # list[Insight]: title, description, evidence, severity, next step
-result.missing_values     # dict[str, float]: column -> missing %
-result.cleaning_log       # CleaningLog: every operation applied (if clean=True)
-What it produces
-Running .run() generates:
+```
 
-DatasetOverview — rows, columns, memory, duplicate count, inferred column
-roles, candidate primary keys.
+The original input should remain unchanged. Inspect the cleaning log and resulting data before using cleaned data in subsequent analyses.
 
-Per-column profiles — dtype, inferred role (numeric / categorical /
-datetime / text / identifier / constant / unknown), missing %, unique
-count, top value, plus distribution statistics for numeric columns (mean,
-median, std, quartiles, skew, kurtosis).
+---
 
-Quality report — a 0–100 composite score with four components
-(completeness, uniqueness, validity, consistency) and explicit weighting.
+## Usage
 
-Outlier flags — IQR and z-score per numeric column. Flagged ≠ wrong.
+### 1. Dataset overview
 
-Correlations — pairwise coefficients with sample sizes and method.
+```python
+from autoanalyst import Analyst
 
-Insights — rule-based observations, each with evidence, severity, and a
-recommended next step.
+result = Analyst("dataset.csv").run()
 
-Charts (optional) — missingness bar chart, histograms, category bar charts,
-correlation heatmap. Saved as PNG.
+print(result.overview)
+```
 
-HTML report — a standalone report containing all of the above, with a
-methodology and limitations section. No external assets required.
+The overview provides information about:
 
-JSON export — the same structured data, JSON-serializable, with ISO
-timestamps.
+- Dataset dimensions.
+- Number of records.
+- Number of variables.
+- Memory consumption.
+- Duplicate records.
+- Inferred variable roles.
 
-Markdown export — a condensed insights-focused report.
+### 2. Column profiling
 
-Supported inputs
-AutoAnalyst detects format from the file extension. Analyst(path) and
-load_dataframe(path) both dispatch correctly without you specifying the format.
+```python
+for profile in result.profiles:
+    print(profile)
+```
 
-Format	Extension	Extra required
-CSV	.csv	—
-TSV	.tsv	—
-Excel (modern)	.xlsx	autoanalyst[excel]
-Excel (legacy)	.xls	xlrd
-JSON (records)	.json	—
-JSON Lines	.jsonl	—
-Parquet	.parquet	autoanalyst[parquet]
-Feather	.feather	autoanalyst[parquet]
-Pickle	.pkl, .pickle	⚠️ explicit allow_pickle=True required
-SPSS	.sav	pyreadstat
-Stata	.dta	—
-You can also pass a pandas.DataFrame directly, or any object exposing
-.to_pandas() (a duck-typed bridge for Polars and similar).
+Column profiling examines:
 
-When extension detection is wrong
-python
-from autoanalyst.io import load_dataframe
+- Data types.
+- Missing values.
+- Unique values.
+- Variable roles.
+- Numerical distributions.
+- Categorical frequencies.
 
-df, info = load_dataframe("data.dat", fmt="csv", delimiter=";", encoding="latin-1")
-print(info)  # LoadInfo(source=..., format='csv', n_rows=..., n_cols=...)
-Python API
-The public surface is small by design.
+### 3. Data quality assessment
 
-Analyst(source, config=None)
-source may be a path, a DataFrame, or an object with .to_pandas().
+```python
+print(result.quality)
+```
 
-Analyst.run(**overrides) -> AnalysisResult
-Runs the configured pipeline and returns an AnalysisResult. Keyword overrides
-are applied to a copy of the config for that run only.
+The quality assessment evaluates selected data quality dimensions and provides warnings where potential issues are identified.
 
-python
-result = Analyst("data.csv").run(
-    run_visualizations=False,
-    run_statistics=True,         # planned; see limitations
-    missing_strategy="mode",
-)
-AnalysisResult
-Attribute	Type	Description
-.overview	DatasetOverview	Dimensions, memory, duplicates, roles
-.profiles	list[ColumnProfile]	Per-column statistics
-.quality	QualityReport | None	Composite score + breakdown
-.correlations	list[CorrelationEntry]	Pairwise coefficients
-.outliers	list[OutlierReport]	Per-column outlier flags
-.insights	list[Insight]	Evidence-backed observations
-.missing_values	dict[str, float]	Column → missing %
-.cleaning_log	CleaningLog | None	Operations applied (if cleaned)
-.artifacts	dict[str, str]	Generated chart file paths
-.summary()	str	Human-readable summary
-.export(path)	str	Write HTML report
-.export_json(path)	str	Write JSON export
-AnalystConfig
-Every field is validated on construction. Unknown keys raise ConfigError.
+### 4. Missing values
 
-python
-from autoanalyst import AnalystConfig
+```python
+print(result.missing_values)
+```
 
-cfg = AnalystConfig(
-    clean=True,
-    missing_strategy="median",
-    correlation_method="spearman",
+This provides missing-value percentages by column.
+
+### 5. Correlation analysis
+
+```python
+for correlation in result.correlations:
+    print(correlation)
+```
+
+Correlation analysis provides coefficients and corresponding sample sizes.
+
+Pearson correlation is part of the core functionality. Spearman and Kendall support depends on the optional statistics installation and the implemented configuration.
+
+### 6. Outlier assessment
+
+```python
+for outlier in result.outliers:
+    print(outlier)
+```
+
+Outlier screening uses statistical thresholds to identify observations requiring further investigation.
+
+Outliers are flagged, not automatically removed.
+
+### 7. Automated insights
+
+```python
+for insight in result.insights:
+    print(insight.title)
+    print(insight.description)
+    print(insight.recommendation)
+```
+
+Insights are generated using deterministic rules and available analytical evidence.
+
+### 8. Export results
+
+```python
+# HTML report
+result.export("report.html")
+
+# JSON report
+result.export_json("results.json")
+```
+
+The reporting implementation also provides Markdown export.
+
+---
+
+## Supported Data Formats
+
+AutoAnalyst supports the following input formats through its data-loading layer.
+
+| Format | Extension | Dependency |
+|---|---|---|
+| CSV | `.csv` | Core |
+| TSV | `.tsv` | Core |
+| JSON | `.json` | Core |
+| JSON Lines | `.jsonl` | Core |
+| Excel | `.xlsx` | openpyxl |
+| Legacy Excel | `.xls` | xlrd |
+| Parquet | `.parquet` | pyarrow |
+| Feather | `.feather` | pyarrow |
+| SPSS | `.sav` | pyreadstat |
+| Stata | `.dta` | pandas support |
+| Pickle | `.pkl`, `.pickle` | Core, explicit opt-in |
+
+Pickle loading requires explicit permission because unpickling untrusted files can execute arbitrary code.
+
+### DataFrame support
+
+```python
+import pandas as pd
+
+from autoanalyst import Analyst
+
+df = pd.read_csv("dataset.csv")
+
+result = Analyst(df).run()
+```
+
+Objects exposing a compatible `.to_pandas()` method can also be supported through the ingestion interface.
+
+---
+
+## Analytical Outputs
+
+An analysis returns an `AnalysisResult` object.
+
+The current public result interface includes:
+
+| Attribute / Method | Description |
+|---|---|
+| `overview` | Dataset overview |
+| `profiles` | Column-level profiling |
+| `quality` | Data quality report |
+| `correlations` | Correlation results |
+| `outliers` | Outlier assessments |
+| `insights` | Rule-based insights |
+| `missing_values` | Missing-value percentages |
+| `cleaning_log` | Applied cleaning operations |
+| `artifacts` | Generated visualization paths |
+| `summary()` | Human-readable summary |
+| `export()` | HTML report export |
+| `export_json()` | JSON export |
+
+Availability of optional result fields depends on the analysis configuration.
+
+---
+
+## Command-Line Interface
+
+AutoAnalyst provides a command-line interface for routine analytical workflows.
+
+### Run a complete analysis
+
+```bash
+autoanalyst analyze dataset.csv
+```
+
+### Specify report output
+
+```bash
+autoanalyst analyze dataset.csv --report html --output reports/
+```
+
+### Clean missing values
+
+```bash
+autoanalyst analyze dataset.csv --clean --missing median
+```
+
+### Skip chart generation
+
+```bash
+autoanalyst analyze dataset.csv --no-charts
+```
+
+### Profile a dataset
+
+```bash
+autoanalyst profile dataset.csv
+```
+
+### Display version
+
+```bash
+autoanalyst --version
+```
+
+The CLI accepts the supported input formats through the common data-loading interface.
+
+---
+
+## Configuration
+
+AutoAnalyst uses a validated `AnalystConfig` configuration object.
+
+Example:
+
+```python
+from autoanalyst import Analyst, AnalystConfig
+
+config = AnalystConfig(
+    clean=False,
+    missing_strategy="none",
+    correlation_method="pearson",
     alpha=0.05,
     confidence=0.95,
     missing_warn_pct=20.0,
@@ -267,302 +583,394 @@ cfg = AnalystConfig(
     report_format="html",
     random_seed=42,
 )
-Full field list is in autoanalyst/config.py.
 
-Convenience functions
-python
-from autoanalyst.core import analyze, profile
+result = Analyst(
+    "dataset.csv",
+    config=config
+).run()
+```
 
-result = analyze("data.csv", run_visualizations=False)
-result = profile("data.csv")  # fast: profiling only
-Command-line interface
-Installed as autoanalyst (or python -m autoanalyst.cli).
+Configuration options should be checked against the actual fields supported by the installed release.
 
-bash
-# Full analysis → HTML report
-autoanalyst analyze data.csv
+### Missing-value strategies
 
-# Explicit output directory, JSON export
-autoanalyst analyze data.csv --report json --output reports/
+| Strategy | Behavior |
+|---|---|
+| `none` | Preserve missing values |
+| `drop_rows` | Remove rows containing missing values |
+| `drop_cols` | Remove columns containing missing values |
+| `mean` | Impute numeric values using the mean |
+| `median` | Impute numeric values using the median |
+| `mode` | Impute using the most frequent value |
 
-# Clean missing values, skip charts
-autoanalyst analyze data.csv --clean --missing median --no-charts
+Imputation is not automatically unbiased. Users should consider the underlying missingness mechanism and the objectives of their analysis before selecting a strategy.
 
-# Profile only (fast, no charts, no quality)
-autoanalyst profile data.csv
+---
 
-# Version
-autoanalyst --version
-Exit codes: 0 success, 1 analysis error (invalid input, unsupported format),
-2 usage error.
+## Data Quality and Statistical Methodology
 
-The analyze command accepts any format load_dataframe supports — Excel,
-Parquet, etc. — because it delegates to Analyst(path).
+AutoAnalyst is designed to provide analytical support, not to replace statistical judgement.
 
-Configuration
-Configuration is a validated AnalystConfig dataclass. You can pass a dict or a
-config object to Analyst(...). There is no YAML/JSON file loader in v0.1.0 —
-that's a planned extension.
+### Missingness
 
-Missing-data strategies
-Strategy	Behavior
-"none" (default)	Do not modify data
-"drop_rows"	Remove rows with any missing value
-"drop_cols"	Remove columns with any missing value
-"mean"	Impute numeric columns with mean
-"median"	Impute numeric columns with median
-"mode"	Impute any column with mode
-Imputation limitation: none of these methods distinguish MCAR / MAR / MNAR.
-Mean/median imputation assumes the missing values are like the observed values,
-which is often false. The cleaning log records exactly what was applied; the
-report does not claim imputation is unbiased. For survey or clinical data with
-non-random missingness, use multiple imputation externally and pass the
-completed data to Analyst.
+Missing values are reported using counts and percentages.
 
-Statistical thresholds
-Field	Default	Meaning
-missing_warn_pct	20.0	Missing % above this raises a warning
-missing_high_pct	50.0	Missing % above this is critical
-outlier_zscore	3.0	Z-score magnitude for outlier flagging
-alpha	0.05	Significance level for tests (planned)
-confidence	0.95	CI level (planned)
-correlation_method	"pearson"	pearson, spearman, kendall
-Scope and limitations
-This section is deliberately long. Automated analysis is easy to over-trust, and
-the README is the right place to be explicit.
+Missingness patterns may influence the validity of subsequent analyses.
 
-Implemented
-Unified loading for CSV, TSV, Excel, JSON, JSONL, Parquet, Feather, SPSS, Stata.
+### Duplicates
 
-Automatic column role inference (numeric / categorical / datetime / text /
-identifier / constant).
+Fully duplicated rows are distinguished from repeated identifiers.
 
-Descriptive statistics per numeric column (mean, median, std, quartiles, IQR,
-skew, kurtosis).
+Repeated identifiers do not necessarily represent duplicated observations.
 
-Missingness analysis with configurable thresholds.
+### Outliers
 
-Duplicate row detection.
+The current implementation supports IQR and Z-score-based screening.
 
-Data quality score with disclosed weighting and limitations.
+Outlier detection is exploratory. Flagged observations should be investigated before any exclusion or transformation.
 
-Outlier detection (IQR, z-score).
+### Correlations
 
-Cleaning: column name normalization, missing-data handling, non-destructive.
+Correlation coefficients describe statistical association, not causation.
 
-Correlation (Pearson; Spearman/Kendall via [statistics] extra).
+Pairwise complete observations may produce different sample sizes for different variable pairs.
 
-Rule-based insights with evidence and recommended next steps.
+### Quality scores
 
-Chart generation (matplotlib): missingness, histograms, category bars,
-correlation heatmap.
+The data quality score is a configurable heuristic.
 
-HTML report, JSON export, Markdown export.
+It should not be interpreted as a universal certification of dataset quality.
 
-CLI: analyze, profile, --version.
+### Statistical testing
 
-9-test suite covering core workflows including non-mutation guarantee.
+Standalone statistical functions may be available through the statistics module. They are not automatically selected and executed as part of the standard analysis pipeline in this release.
 
-Not implemented (do not expect these to work)
-Machine learning pipelines. run_machine_learning is accepted as a config
-flag but is currently a no-op. No model training occurs.
+Users should verify assumptions, sample sizes, and methodology before reporting inferential results.
 
-AI-assisted interpretation. run_ai_insights and the AI config flags are
-placeholders for a future provider-independent adapter. No provider is wired.
+---
 
-Survey weights, clustering, stratification. Weighted descriptive statistics
-and design-corrected variances are not implemented. Do not use AutoAnalyst as a
-substitute for a proper survey package (e.g. samplics, survey).
+## Privacy and Security
 
-PDF and Excel report export. Only HTML, JSON, Markdown are implemented.
+Privacy is a central design principle of AutoAnalyst.
 
-Statistical tests inside Analyst.run(). The statistics module provides
-t_test_independent, chi_square, and linear_regression as standalone
-functions. They are not automatically invoked or included in the report.
+### Local processing
 
-Time-series analysis, forecasting, change-point detection.
+Core data analysis is performed locally.
 
-Causal inference. AutoAnalyst does not claim or support any causal analysis.
+The current release does not require external AI services or transmit datasets to a remote analytical service.
 
-Plugin discovery. No entry-point mechanism is wired.
+### No mandatory API keys
 
-Assumptions the code cannot verify
-Normality for parametric tests is not checked automatically.
+No external AI API key is required.
 
-Independence of observations is assumed, never verified.
+### Pickle security
 
-Variance homogeneity is not verified for t-tests (Welch is the default).
+Pickle files can execute arbitrary code when loaded.
 
-Linearity is assumed for linear regression diagnostics.
+Only load pickle files from trusted sources and explicitly enable pickle loading when required.
 
-Missingness mechanism (MCAR/MAR/MNAR) is not assessable from data alone.
+### Sensitive information
 
-Where these matter, the code emits caveats rather than claims. A result that
-says "Welch t-test, p = 0.03" also carries the note that normality was not
-checked. This is deliberate.
+Generated reports can contain column names, category frequencies, and other dataset-derived information.
 
-Known limitations
-Pairwise-complete correlations can be biased under non-random missingness.
+Review reports before sharing them, particularly when working with personal, health, financial, or otherwise confidential information.
 
-Quality score is a heuristic. Semantic errors (e.g. a "gender" column that
-says "yes"/"no") are invisible to it.
+### Responsible use
 
-Outlier flags are not verdicts. They use IQR and z-score, both of which
-assume roughly symmetric distributions; skewed data will over-flag. The
-recommended next step is always "inspect", not "remove".
+Users remain responsible for:
 
-Insights are rule-based. They are deterministic and reproducible, but they
-are not exhaustive — the absence of an insight does not mean the data is clean.
+- Appropriate data access permissions.
+- Data protection obligations.
+- Reviewing generated reports.
+- Verifying analytical findings.
+- Protecting exported files.
+- Applying appropriate research ethics and statistical methodology.
 
-Large datasets: profiling is O(n) in rows, correlations O(k²) in numeric
-columns, charts render the full column (no sampling). A 10M-row file will
-work but is slow; a 5,000-column file will exhaust memory in the correlation
-matrix. Chunked reading is supported at the load_dataframe level but not yet
-wired into Analyst.
+For security vulnerabilities, please use the private reporting procedure documented in `SECURITY.md` once configured.
 
-Statistical safeguards
-AutoAnalyst is designed around the assumption that most automated statistical
-output should not be trusted without review. Specific safeguards:
+---
 
-Sample sizes are always reported alongside coefficients and test statistics.
+## Limitations
 
-Effect sizes accompany p-values in the statistics module (Cohen's d,
-Cramér's V, R²).
+AutoAnalyst 0.1.0 is a foundational release.
 
-Outliers are flagged, never silently removed. The cleaning engine has no
-"remove outliers" strategy by design.
+The following features are not currently implemented as complete end-to-end capabilities:
 
-Cleaning logs every operation, so a cleaning step is never hidden.
+- Automated machine learning pipelines.
+- AI-powered interpretation.
+- Survey weighting and complex survey design analysis.
+- Time-series forecasting.
+- Causal inference.
+- Advanced predictive modelling.
+- Automated statistical test selection.
+- PDF report generation.
+- Excel report generation.
+- Fully implemented plugin discovery.
+- Distributed or out-of-memory processing.
 
-Charts use honest axes. No truncated y-axes to exaggerate differences.
+Some configuration flags or architectural extension points may exist for future capabilities. Their presence does not mean that the corresponding functionality is available.
 
-Correlations are labeled "correlation", never "relationship" or "effect".
+### Performance considerations
 
-If you use AutoAnalyst in research, the methodology section of the HTML report
-should accompany any published result. It reproduces the exact config used and
-documents every assumption the code did not verify.
+Correlation analysis can become expensive as the number of numerical variables increases.
 
-Privacy and security
-All processing is local. No network calls, no telemetry, no phone-home.
+Visualization of very large datasets may also require substantial memory and processing time.
 
-No AI is used for core analysis. The AI flags are placeholders.
+For large-scale analytical workloads, assess resource requirements before running a complete analysis.
 
-Pickle files are gated. Loading a .pkl file requires allow_pickle=True
-because unpickling is equivalent to running arbitrary code.
+---
 
-Sensitive column detection is not implemented in v0.1.0. If you analyze
-PII-bearing data, review the HTML report before sharing it — it contains
-column names, top categorical values, and sample outlier indices.
+## Development Setup
 
-Reports embed raw values for top categorical frequency and outlier indices.
-For datasets with identifying information, do not distribute the HTML report
-without review.
+Contributions and development work are welcome.
 
-API keys are not read, logged, or required anywhere in v0.1.0.
+### 1. Clone the repository
 
-Report security issues privately — see SECURITY.md (to be added; contact the
-maintainer listed in pyproject.toml).
+```bash
+git clone https://github.com/harrisonokoth/autoanalyst.git
 
-Development
-bash
-# Environment
+cd autoanalyst
+```
+
+### 2. Create an environment
+
+```bash
 python -m venv .venv
-source .venv/Scripts/activate      # Windows
-# source .venv/bin/activate        # Linux / macOS
+```
+
+Activate it using the instructions under [Installation](#installation).
+
+### 3. Install development dependencies
+
+```bash
 pip install -e ".[all,dev]"
+```
 
-# Tests
+### 4. Run tests
+
+```bash
 pytest -q
-pytest --cov=autoanalyst --cov-report=term-missing
+```
 
-# Lint and type-check
+### 5. Run linting
+
+```bash
 ruff check src tests
+```
+
+### 6. Run type checking
+
+```bash
 mypy src/autoanalyst
+```
 
-# Build distributions
+### 7. Build distributions
+
+```bash
 python -m build
+```
+
+### 8. Validate distributions
+
+```bash
 twine check dist/*
-Project layout
-text
-autoanalyst/
-├── pyproject.toml
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── src/autoanalyst/
-│   ├── analyst.py          # Orchestrator (Analyst.run)
-│   ├── config.py           # AnalystConfig dataclass
-│   ├── result.py           # AnalysisResult + per-step dataclasses
-│   ├── exceptions.py       # Domain exceptions
-│   ├── io/                 # Unified data loading
-│   ├── profiling/          # Column + dataset profiling
-│   ├── quality/            # Quality scoring, outlier detection
-│   ├── cleaning/           # Non-destructive cleaning
-│   ├── statistics/         # Correlations, tests, regression
-│   ├── visualization/      # Chart generation
-│   ├── insights/           # Rule-based insight engine
-│   ├── reporting/          # HTML/JSON/Markdown writers
-│   ├── cli/                # argparse-based CLI
-│   └── utils/              # json_safe, require
-├── tests/
-│   ├── conftest.py
-│   └── unit/test_core.py
-└── examples/
-    └── basic_analysis.py
-Each module has one responsibility and no circular imports. Extending the pipeline
-means adding a module, adding a config flag, and calling it from Analyst.run.
-Adding a new insight rule means adding one block to insights.generate_insights.
+```
 
-Roadmap
-Ordered by what would most improve the project, not by what's easiest.
+---
 
-result.cleaned_dataframe — expose the cleaned frame on the result so
-users can write it out without re-running the cleaner.
+## Testing
 
-Auto statistical test selection — when run_statistics=True, pick a test
-from the column roles (t-test for numeric + binary, chi-square for 2
-categoricals), populate result.statistics, and add a report section.
+AutoAnalyst uses pytest for automated testing.
 
-CI matrix — GitHub Actions on Python 3.11/3.12/3.13 × Linux/Windows/macOS,
-plus ruff and mypy gates.
+The test suite should cover:
 
-Docs site — MkDocs with an API reference, tutorials, and a worked example
-on a public dataset (not synthetic).
+- Data ingestion.
+- Dataset profiling.
+- Missing-value detection.
+- Duplicate detection.
+- Data quality assessment.
+- Cleaning operations.
+- Correlation analysis.
+- Outlier screening.
+- Result serialization.
+- Report generation.
+- CLI behavior.
+- Error handling.
+- Optional dependency behavior.
 
-PDF export — via weasyprint as an optional extra.
+Run the tests:
 
-Survey module — weighted descriptives, design-corrected proportions, and
-a documented boundary: anything beyond design-based variance is out of scope.
+```bash
+pytest -v
+```
 
-AI interpretation adapter — provider-independent interface, disabled by
-default, requires explicit consent=True and send_raw_data=False (aggregate
-statistics only). This is deliberately last.
+For coverage:
 
-Nothing on this list is started. If you need one of them, open an issue rather
-than assuming it's in progress.
+```bash
+pytest --cov=autoanalyst --cov-report=term-missing
+```
 
-Citation
-If you use AutoAnalyst in a research context, cite it as:
+Test results should be verified against the current source code before being used in release announcements or documentation badges.
 
-bibtex
-@software{autoanalyst2026,
-  title  = {AutoAnalyst: An Extensible Automated Data Analysis Framework},
-  author = {AutoAnalyst Contributors},
-  year   = {2026},
+---
+
+## Roadmap
+
+AutoAnalyst is intended to evolve into a comprehensive analytical framework.
+
+The following roadmap represents planned development, not currently available functionality.
+
+### Phase 1 — Core analytics
+
+- [x] Foundational package architecture.
+- [x] Data ingestion.
+- [x] Dataset profiling.
+- [x] Missing-value assessment.
+- [x] Duplicate detection.
+- [x] Basic data quality scoring.
+- [x] Descriptive statistics.
+- [x] Correlation analysis.
+- [x] Outlier screening.
+- [x] Rule-based insights.
+- [x] HTML reporting.
+- [x] JSON export.
+- [x] CLI foundation.
+
+### Phase 2 — Advanced data analysis
+
+- [ ] Expanded statistical methods.
+- [ ] Advanced data validation.
+- [ ] Enhanced cleaning workflows.
+- [ ] More visualization types.
+- [ ] Improved analytical summaries.
+- [ ] Better performance for large datasets.
+- [ ] Expanded integration tests.
+
+### Phase 3 — Research analytics
+
+- [ ] Survey data analysis.
+- [ ] Weighted descriptive statistics.
+- [ ] Likert-scale analysis.
+- [ ] Reliability analysis.
+- [ ] Epidemiological measures.
+- [ ] Research-oriented report templates.
+
+### Phase 4 — Predictive analytics
+
+- [ ] Classification.
+- [ ] Regression modelling.
+- [ ] Clustering.
+- [ ] Model evaluation.
+- [ ] Feature importance.
+- [ ] Time-series analysis.
+- [ ] Forecasting.
+
+### Phase 5 — Intelligent analytics
+
+- [ ] Provider-independent AI adapters.
+- [ ] Optional AI-assisted interpretation.
+- [ ] Advanced automated insight generation.
+- [ ] Plugin architecture.
+- [ ] Interactive reporting.
+
+### Phase 6 — Production ecosystem
+
+- [ ] Comprehensive cross-platform CI.
+- [ ] Stable public API.
+- [ ] Expanded documentation.
+- [ ] Performance benchmarking.
+- [ ] PyPI distribution.
+- [ ] Versioned documentation.
+- [ ] Long-term compatibility policy.
+
+---
+
+## Contributing
+
+Contributions are welcome.
+
+You can contribute through:
+
+- Bug reports.
+- Feature requests.
+- Documentation improvements.
+- Statistical method implementations.
+- Performance improvements.
+- Test coverage.
+- New integrations.
+- Code reviews.
+
+### Contribution workflow
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Add or update tests.
+5. Run the test suite.
+6. Commit your changes.
+7. Submit a pull request.
+
+Use descriptive commit messages and include relevant tests for new functionality.
+
+For major changes, open an issue first to discuss the proposed implementation.
+
+---
+
+## Citation
+
+If you use AutoAnalyst in academic or research work, please cite the software and its corresponding release.
+
+```bibtex
+@software{okoth2026autoanalyst,
+  title   = {AutoAnalyst: An Extensible Automated Data Analysis Framework},
+  author  = {Okoth, Harrison},
+  year    = {2026},
   version = {0.1.0},
-  url    = {https://github.com/harrisonokoth/autoanalyst},
-  note   = {Local-first Python package for automated profiling, quality
-            assessment, cleaning, exploratory statistics, and reporting.}
+  url     = {https://github.com/harrisonokoth/autoanalyst}
 }
-A CITATION.cff file will be added alongside the first tagged release.
+```
 
-License
-MIT. See LICENSE.
+Please use the appropriate version number when citing a different release.
 
-Acknowledgments
-AutoAnalyst builds directly on the Python scientific stack — pandas, NumPy,
-SciPy, statsmodels, scikit-learn (planned), and matplotlib. Their maintainers do
-the hard work; this package is orchestration and opinionation on top.
+---
 
+## License
 
+AutoAnalyst is distributed under the MIT License.
 
+You are free to use, modify, distribute, and build upon this software in accordance with the terms of the license.
+
+See the [LICENSE](LICENSE) file for details.
+
+---
+
+## Acknowledgements
+
+AutoAnalyst builds upon the Python scientific computing ecosystem.
+
+We acknowledge the maintainers and contributors of:
+
+- [Python](https://www.python.org/)
+- [pandas](https://pandas.pydata.org/)
+- [NumPy](https://numpy.org/)
+- [SciPy](https://scipy.org/)
+- [statsmodels](https://www.statsmodels.org/)
+- [Matplotlib](https://matplotlib.org/)
+- [Seaborn](https://seaborn.pydata.org/)
+- [scikit-learn](https://scikit-learn.org/)
+
+Their work makes modern data science and scientific computing accessible to the wider community.
+
+---
+
+## Project
+
+**AutoAnalyst**
+
+*From raw data to meaningful insights.*
+
+Developed and maintained by **Harrison Okoth** and future contributors.
+
+GitHub: https://github.com/harrisonokoth/autoanalyst
+
+Issues and contributions are welcome.
