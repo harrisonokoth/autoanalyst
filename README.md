@@ -73,7 +73,7 @@ Requires **Python 3.10+**.
 ### From source (current)
 
 ```bash
-git clone <your-repo-url> autoanalyst
+git clone <https://github.com/harrisonokoth/autoanalyst > autoanalyst
 cd autoanalyst
 python -m venv .venv
 
