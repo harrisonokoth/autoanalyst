@@ -1,0 +1,22 @@
+respondent_id,age,gender,county,sub_county,education,employment,monthly_income_kes,clinic_visits_12m,satisfaction_score,uses_mobile_money
+R001,24,Female,Kilifi,Kilifi South,Secondary,Self-employed,18000.0,2,4.0,Yes
+R002,31,Male,Mombasa,Kisauni,College,Employed,42000.0,1,5.0,Yes
+R003,19,Female,Kilifi,Malindi,Secondary,Student,,3,3.0,Yes
+R004,45,Male,Kwale,Matuga,Primary,Self-employed,25000.0,4,4.0,No
+R005,28,Female,Mombasa,Nyali,University,Employed,65000.0,1,5.0,Yes
+R006,36,Male,Kilifi,Ganze,Secondary,Unemployed,,2,2.0,No
+R007,52,Female,Tana River,Garsen,Primary,Self-employed,15000.0,6,3.0,No
+R008,41,Male,Mombasa,Likoni,College,Employed,55000.0,2,4.0,Yes
+R009,22,Female,Kilifi,Kilifi North,College,Student,8000.0,1,,Yes
+R010,33,Male,Kwale,Msambweni,Secondary,Self-employed,32000.0,3,4.0,Yes
+R011,27,Female,Mombasa,Changamwe,University,Employed,72000.0,0,5.0,Yes
+R012,60,Male,Kilifi,Rabai,Primary,Retired,12000.0,8,2.0,No
+R013,29,Female,Tana River,Bura,Secondary,Employed,38000.0,2,4.0,Yes
+R014,38,Male,Kilifi,Malindi,College,Self-employed,48000.0,3,3.0,Yes
+R015,25,Female,Kwale,Lunga Lunga,Secondary,Unemployed,,2,,No
+R016,47,Male,Mombasa,Jomvu,Primary,Employed,46000.0,5,3.0,Yes
+R017,34,Female,Kilifi,Ganze,College,Self-employed,29000.0,1,4.0,Yes
+R018,21,Male,Tana River,Garsen,Secondary,Student,6000.0,2,3.0,Yes
+R019,55,Female,Kwale,Matuga,Primary,Self-employed,22000.0,7,2.0,No
+R020,30,Male,Kilifi,Kilifi South,University,Employed,85000.0,1,5.0,Yes
+R010,33,Male,Kwale,Msambweni,Secondary,Self-employed,32000.0,3,4.0,Yes
